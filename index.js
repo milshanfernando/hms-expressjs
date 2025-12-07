@@ -22,10 +22,9 @@ app.use("/api/reservations", reservationRoutes);
 
 // MongoDB Connection
 mongoose
-  .connect(config.mongoUrl, {
-    useNewUrlParser: true,
-    useUnifiedTopology: true,
-  })
+  .connect(
+    "mongodb+srv://milshanfernandomf:kuia5EKv4XgrZtl5@cluster0.qstshqb.mongodb.net/hotel_db"
+  ) // ✅ FIXED
   .then(() => {
     console.log("MongoDB connected");
     app.listen(PORT, () => console.log(`Server running on port ${PORT}`));
